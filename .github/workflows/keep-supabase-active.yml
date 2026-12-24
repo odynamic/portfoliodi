@@ -11,13 +11,15 @@ jobs:
     steps:
       - name: Ping Supabase REST API
         run: |
+          PROJECT_ID="fqstmvkxwoypwfgqyfsz"
           KEY=$(echo -n "${{ secrets.SUPABASE_ANON_KEY }}" | tr -d '[:space:]')
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://supabase.co" \
+          TARGET_URL="https://${PROJECT_ID}.supabase.co/rest/v1/"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$TARGET_URL" \
             -H "apikey: $KEY" \
             -H "Authorization: Bearer $KEY")
           echo "HTTP Status: $STATUS"
           if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 500 ]; then
-            echo "Berhasil! Supabase sudah di-ping."
+            echo "Berhasil! Proyek portofolio-di sudah di-ping."
             exit 0
           else
             echo "Gagal menghubungi server Supabase."
